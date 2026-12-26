@@ -1,0 +1,883 @@
+[gd_scene format=3 uid="uid://dbxhmvhpjrysm"]
+
+[ext_resource type="Script" uid="uid://b23byonvm03tc" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bnifagdctrqmf" path="res://scripts/room.gd" id="2_room"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://ccdmvtic04vbx" path="res://scripts/dust.gd" id="4_dust"]
+[ext_resource type="Shader" uid="uid://fljt013fxj22" path="res://shaders/vignette.gdshader" id="5_vignette"]
+[ext_resource type="Script" uid="uid://c4ycijtdovf3n" path="res://scripts/hud.gd" id="6_hud"]
+[ext_resource type="Script" uid="uid://e7f1x0vphxxe" path="res://scripts/mural.gd" id="7_mural"]
+[ext_resource type="Script" uid="uid://bpgjj2nb3clus" path="res://scripts/interaction_ui.gd" id="8_interaction_ui"]
+[ext_resource type="Script" uid="uid://kr48idjglbcn" path="res://scripts/backpack_ui.gd" id="9_backpack"]
+[ext_resource type="Script" uid="uid://bn0jyw6l7anf6" path="res://scripts/card_drag_layer.gd" id="10_drag_layer"]
+[ext_resource type="Script" uid="uid://c7stw5fnohpum" path="res://scripts/card_notes_ui.gd" id="11_notes_ui"]
+[ext_resource type="Script" uid="uid://b3n6sdvie50ri" path="res://scripts/treasure_chest.gd" id="12_chest"]
+[ext_resource type="Script" uid="uid://bd1m3bmkfuaya" path="res://scripts/chest_ui.gd" id="13_chest_ui"]
+[ext_resource type="AudioStream" uid="uid://xp4pjonjq2ku" path="res://assets/audio/chest_unlock_chime.wav" id="14_chime"]
+[ext_resource type="Script" uid="uid://dlg6eewdk8rks" path="res://scripts/door.gd" id="15_door"]
+[ext_resource type="Script" uid="uid://c0awpjvklyjcq" path="res://scripts/door_switch.gd" id="16_door_switch"]
+[ext_resource type="Script" uid="uid://pv6dg1vuegej" path="res://scripts/door_lock_ui.gd" id="17_door_lock_ui"]
+[ext_resource type="Script" uid="uid://boi7vdvj5e1k8" path="res://scripts/merchant.gd" id="18_merchant"]
+[ext_resource type="Script" uid="uid://cskkk0ce68g60" path="res://scripts/merchant_ui.gd" id="19_merchant_ui"]
+[ext_resource type="Script" uid="uid://clq55ffas7e2r" path="res://scripts/flame_mural_ui.gd" id="20_flame_mural_ui"]
+[ext_resource type="AudioStream" uid="uid://t4phqtt0s3qt" path="res://assets/audio/bgm_029.ogg" id="21_bgm"]
+[ext_resource type="Script" uid="uid://0bak3mgewtjx" path="res://scripts/settings_area_ui.gd" id="22_settings_ui"]
+[ext_resource type="Script" uid="uid://bgqojfp2layhj" path="res://scripts/stone_statue.gd" id="23_statue"]
+[ext_resource type="Script" uid="uid://dkw8v2dv4lrv4" path="res://scripts/red_ghostfire.gd" id="24_ghostfire"]
+[ext_resource type="Script" uid="uid://dgaago7yj448v" path="res://scripts/conveyor_belt.gd" id="25_conveyor"]
+[ext_resource type="Script" uid="uid://djtlcux6rmdvn" path="res://scripts/relation_page_ui.gd" id="26_relation_ui"]
+[ext_resource type="AudioStream" uid="uid://cw06xur3lfjwa" path="res://assets/audio/settings_gear_clunk.wav" id="27_settings_clunk"]
+[ext_resource type="Script" uid="uid://bfbyu1yuab6f7" path="res://scripts/crystal_ball.gd" id="28_crystal_ball"]
+[ext_resource type="Script" uid="uid://bpf1q1k8cddnd" path="res://scripts/crystal_ball_ui.gd" id="29_crystal_ball_ui"]
+[ext_resource type="Script" path="res://scripts/water_surface.gd" id="30_water_surface"]
+[ext_resource type="Script" path="res://scripts/south_wall_walker.gd" id="31_south_wall_walker"]
+[ext_resource type="Shader" path="res://shaders/frost_edge_glow.gdshader" id="32_frost_edge"]
+[ext_resource type="Script" path="res://scripts/rewind_countdown_ui.gd" id="33_rewind_countdown_ui"]
+[ext_resource type="Script" path="res://scripts/clock_frame_ui.gd" id="34_clock_frame_ui"]
+[ext_resource type="Script" path="res://scripts/room_four_lock_ui.gd" id="35_room_four_lock_ui"]
+[ext_resource type="Script" path="res://scripts/room_five_book.gd" id="36_room_five_book"]
+[ext_resource type="Script" path="res://scripts/room_five_book_ui.gd" id="37_room_five_book_ui"]
+[ext_resource type="Script" path="res://scripts/room_three_frame.gd" id="38_room_three_frame"]
+[ext_resource type="Script" path="res://scripts/room_four_frame.gd" id="39_room_four_frame"]
+[ext_resource type="Script" path="res://scripts/room_three_frame_ui.gd" id="40_room_three_frame_ui"]
+[ext_resource type="Script" path="res://scripts/room_four_frame_ui.gd" id="41_room_four_frame_ui"]
+[ext_resource type="Script" path="res://scripts/gramophone.gd" id="42_gramophone"]
+[ext_resource type="Script" path="res://scripts/bookshelf.gd" id="43_bookshelf"]
+[ext_resource type="Script" path="res://scripts/bookshelf_ui.gd" id="44_bookshelf_ui"]
+[ext_resource type="Script" path="res://scripts/time_mural.gd" id="45_time_mural"]
+[ext_resource type="Script" path="res://scripts/time_mural_ui.gd" id="46_time_mural_ui"]
+[ext_resource type="Script" path="res://scripts/master_key_frame_ui.gd" id="47_master_key_frame_ui"]
+[ext_resource type="AudioStream" path="res://assets/audio/room_five_ambience.ogg" id="48_room_five_ambience"]
+[ext_resource type="Script" path="res://scripts/secret_corridor_three_portal.gd" id="49_secret_corridor_three_portal"]
+[ext_resource type="Script" path="res://scripts/start_screen.gd" id="50_start_screen"]
+[ext_resource type="Script" path="res://scripts/finale_overlay.gd" id="51_finale_overlay"]
+[ext_resource type="Script" path="res://scripts/room_six_gem.gd" id="52_room_six_gem"]
+[ext_resource type="Script" path="res://scripts/room_six_gem_ui.gd" id="53_room_six_gem_ui"]
+[ext_resource type="Script" path="res://scripts/room_six_world_card.gd" id="54_room_six_world_card"]
+[ext_resource type="Script" path="res://scripts/card_transform_effect.gd" id="55_card_transform_effect"]
+[ext_resource type="Script" path="res://scripts/conveyor_pedal.gd" id="56_conveyor_pedal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(1480, 226)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(1480, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(164, 920)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
+size = Vector2(164, 920)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("5_vignette")
+shader_parameter/intensity = 0.42
+shader_parameter/softness = 0.78
+shader_parameter/tint = Color(0.025, 0.04, 0.075, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frost_edge"]
+shader = ExtResource("32_frost_edge")
+shader_parameter/intensity = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room5_horizontal"]
+size = Vector2(520, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room5_vertical"]
+size = Vector2(60, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_horizontal"]
+size = Vector2(560, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_vertical"]
+size = Vector2(120, 716)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_escape_guard_top"]
+size = Vector2(686, 226)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_escape_guard_bottom"]
+size = Vector2(686, 152)
+
+[node name="Main" type="Node2D" unique_id=343312912]
+script = ExtResource("1_main")
+
+[node name="Room" type="Node2D" parent="." unique_id=799239971]
+texture_filter = 2
+script = ExtResource("2_room")
+
+[node name="World" type="Node2D" parent="." unique_id=652544666]
+y_sort_enabled = true
+
+[node name="Mural" type="Node2D" parent="World" unique_id=1758823547]
+texture_filter = 2
+position = Vector2(70, 42)
+script = ExtResource("7_mural")
+
+[node name="Chest" type="Node2D" parent="World" unique_id=1405290242]
+visible = false
+position = Vector2(424, 176)
+script = ExtResource("12_chest")
+
+[node name="StarterChest" type="Node2D" parent="World" unique_id=1887457469]
+position = Vector2(640, 440)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(570, 330, 140, 182)
+
+[node name="CrystalBall" type="Node2D" parent="World" unique_id=1738569644]
+position = Vector2(190, 540)
+script = ExtResource("28_crystal_ball")
+
+[node name="CrystalBallChest" type="Node2D" parent="World" unique_id=93383043]
+visible = false
+position = Vector2(360, 560)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(290, 480, 140, 130)
+
+[node name="EntryDoor" type="Node2D" parent="World" unique_id=431973899]
+position = Vector2(1062, 124)
+script = ExtResource("15_door")
+
+[node name="DoorSwitch" type="Node2D" parent="World" unique_id=767695296]
+position = Vector2(1160, 82)
+script = ExtResource("16_door_switch")
+
+[node name="ReturnDoor" type="Node2D" parent="World" unique_id=1302300165]
+visible = false
+position = Vector2(1062, 620)
+script = ExtResource("15_door")
+side = "south"
+with_lock = false
+
+[node name="Mural2" type="Node2D" parent="World" unique_id=1137985751]
+visible = false
+texture_filter = 2
+position = Vector2(70, 42)
+script = ExtResource("7_mural")
+
+[node name="Merchant" type="Node2D" parent="World" unique_id=1947208782]
+visible = false
+position = Vector2(900, 440)
+script = ExtResource("18_merchant")
+
+[node name="Statue" type="Node2D" parent="World" unique_id=222787801]
+visible = false
+position = Vector2(1090, 250)
+script = ExtResource("23_statue")
+
+[node name="RedGhostfire" type="Node2D" parent="World" unique_id=74993077]
+visible = false
+position = Vector2(190, 260)
+script = ExtResource("24_ghostfire")
+
+[node name="ConveyorBelt" type="Node2D" parent="World" unique_id=947002198]
+visible = false
+position = Vector2(1040, 352)
+script = ExtResource("25_conveyor")
+
+[node name="RoomThreeConveyor" type="Node2D" parent="World" unique_id=1294346718]
+visible = false
+position = Vector2(0, 352)
+script = ExtResource("25_conveyor")
+
+[node name="RoomThreeConveyorPedal" type="Node2D" parent="World"]
+visible = false
+position = Vector2(300, 407)
+script = ExtResource("56_conveyor_pedal")
+pedal_size = Vector2(60, 64)
+
+[node name="RoomThreeSouthDoor" type="Node2D" parent="World" unique_id=1712893403]
+visible = false
+position = Vector2(640, 620)
+script = ExtResource("15_door")
+side = "south"
+with_lock = true
+
+[node name="RoomThreeLockSwitch" type="Node2D" parent="World"]
+visible = false
+position = Vector2(738, 662)
+script = ExtResource("16_door_switch")
+wall_side = "south"
+
+[node name="RoomFourNorthDoor" type="Node2D" parent="World" unique_id=1137056716]
+visible = false
+position = Vector2(640, 124)
+script = ExtResource("15_door")
+with_lock = false
+
+[node name="StatueChest" type="Node2D" parent="World" unique_id=1031476418]
+visible = false
+position = Vector2(985, 290)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(920, 190, 130, 134)
+
+[node name="GhostfireChest" type="Node2D" parent="World" unique_id=1267497399]
+visible = false
+position = Vector2(350, 270)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(280, 180, 130, 130)
+
+[node name="RoomTwoBookshelf" type="Node2D" parent="World"]
+visible = false
+position = Vector2(205, 380)
+script = ExtResource("43_bookshelf")
+
+[node name="BookshelfChest" type="Node2D" parent="World"]
+visible = false
+position = Vector2(365, 440)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(295, 330, 140, 182)
+
+[node name="GhostChest" type="Node2D" parent="World"]
+visible = false
+position = Vector2(1040, 440)
+modulate = Color(0.6, 0.96, 0.76, 1)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(970, 330, 140, 182)
+
+[node name="RoomOneSouthMural" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 682)
+script = ExtResource("45_time_mural")
+
+[node name="RoomThreeChest" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 360)
+script = ExtResource("12_chest")
+custom_interaction_rect = Rect2(570, 250, 140, 182)
+
+[node name="MuralSecondChest" type="Node2D" parent="World"]
+visible = false
+position = Vector2(544, 176)
+script = ExtResource("12_chest")
+
+[node name="RoomFourGramophone" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 282)
+script = ExtResource("42_gramophone")
+custom_interaction_rect = Rect2(570, 206, 140, 120)
+
+[node name="RoomFourSouthDoor" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 620)
+script = ExtResource("15_door")
+side = "south"
+with_lock = false
+starts_open = false
+
+[node name="WaterSurface" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 328)
+script = ExtResource("30_water_surface")
+
+[node name="SouthWalker1" type="Node2D" parent="World"]
+visible = false
+position = Vector2(604, 654)
+script = ExtResource("31_south_wall_walker")
+home_x = 604.0
+initial_direction = -1
+
+[node name="SouthWalker2" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 654)
+script = ExtResource("31_south_wall_walker")
+home_x = 640.0
+initial_direction = 1
+phase = 1.7
+robe_color = Color(0.309804, 0.541176, 0.533333, 1)
+accent_color = Color(0.752941, 0.854902, 0.882353, 1)
+hair_color = Color(0.239216, 0.211765, 0.219608, 1)
+
+[node name="SouthWalker3" type="Node2D" parent="World"]
+visible = false
+position = Vector2(676, 654)
+script = ExtResource("31_south_wall_walker")
+home_x = 676.0
+initial_direction = -1
+phase = 3.1
+robe_color = Color(0.541176, 0.415686, 0.611765, 1)
+accent_color = Color(0.890196, 0.811765, 0.560784, 1)
+hair_color = Color(0.27451, 0.188235, 0.168627, 1)
+
+[node name="RoomFourLockSwitch" type="Node2D" parent="World"]
+visible = false
+position = Vector2(738, 662)
+script = ExtResource("16_door_switch")
+wall_side = "south"
+
+[node name="RoomThreeFrame" type="Node2D" parent="World"]
+visible = false
+position = Vector2(1120, 74)
+script = ExtResource("38_room_three_frame")
+
+[node name="RoomFourFrame" type="Node2D" parent="World"]
+visible = false
+position = Vector2(1120, 74)
+script = ExtResource("39_room_four_frame")
+
+[node name="RoomFiveBook" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 360)
+script = ExtResource("36_room_five_book")
+
+[node name="RoomFiveNorthDoor" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 206)
+script = ExtResource("15_door")
+with_lock = false
+
+[node name="SecretCorridorOneDoor" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 124)
+script = ExtResource("15_door")
+only_question_mark_one = true
+
+[node name="SecretCorridorOneSwitch" type="Node2D" parent="World"]
+visible = false
+position = Vector2(735, 82)
+script = ExtResource("16_door_switch")
+
+[node name="SecretCorridorTwoDoor" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 124)
+script = ExtResource("15_door")
+with_lock = false
+
+[node name="SecretCorridorThreePortal" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 652)
+script = ExtResource("49_secret_corridor_three_portal")
+
+[node name="SecretWater1" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 259.5)
+scale = Vector2(0.2951389, 1)
+script = ExtResource("30_water_surface")
+
+[node name="SecretWater2" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 397)
+scale = Vector2(0.2951389, 1)
+script = ExtResource("30_water_surface")
+
+[node name="SecretWater3" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 534.5)
+scale = Vector2(0.2951389, 1)
+script = ExtResource("30_water_surface")
+
+[node name="RoomSixGem" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 360)
+script = ExtResource("52_room_six_gem")
+
+[node name="RoomSixWorldCard" type="Node2D" parent="World"]
+visible = false
+position = Vector2(640, 112)
+script = ExtResource("54_room_six_world_card")
+
+[node name="Player" parent="World" unique_id=1349872630 instance=ExtResource("3_player")]
+position = Vector2(640, 560)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1490218747]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=2044991330]
+position = Vector2(640, 13)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=2120267933]
+position = Vector2(640, 744)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1778738143]
+position = Vector2(-18, 360)
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=388174269]
+position = Vector2(1298, 360)
+shape = SubResource("RectangleShape2D_wall_right")
+
+[node name="RoomFiveWalls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="RoomFiveWalls"]
+position = Vector2(640, 120)
+shape = SubResource("RectangleShape2D_room5_horizontal")
+disabled = true
+
+[node name="Bottom" type="CollisionShape2D" parent="RoomFiveWalls"]
+position = Vector2(640, 600)
+shape = SubResource("RectangleShape2D_room5_horizontal")
+disabled = true
+
+[node name="Left" type="CollisionShape2D" parent="RoomFiveWalls"]
+position = Vector2(400, 360)
+shape = SubResource("RectangleShape2D_room5_vertical")
+disabled = true
+
+[node name="Right" type="CollisionShape2D" parent="RoomFiveWalls"]
+position = Vector2(880, 360)
+shape = SubResource("RectangleShape2D_room5_vertical")
+disabled = true
+
+[node name="SecretCorridorWalls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="SecretCorridorWalls"]
+position = Vector2(640, 78)
+shape = SubResource("RectangleShape2D_secret_horizontal")
+disabled = true
+
+[node name="Bottom" type="CollisionShape2D" parent="SecretCorridorWalls"]
+position = Vector2(640, 761)
+shape = SubResource("RectangleShape2D_secret_horizontal")
+disabled = true
+
+[node name="Left" type="CollisionShape2D" parent="SecretCorridorWalls"]
+position = Vector2(410, 360)
+shape = SubResource("RectangleShape2D_secret_vertical")
+disabled = true
+
+[node name="Right" type="CollisionShape2D" parent="SecretCorridorWalls"]
+position = Vector2(870, 360)
+shape = SubResource("RectangleShape2D_secret_vertical")
+disabled = true
+
+[node name="EscapeDoorTopGuards" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="EscapeDoorTopGuards"]
+position = Vector2(243, 13)
+shape = SubResource("RectangleShape2D_escape_guard_top")
+disabled = true
+
+[node name="Right" type="CollisionShape2D" parent="EscapeDoorTopGuards"]
+position = Vector2(1037, 13)
+shape = SubResource("RectangleShape2D_escape_guard_top")
+disabled = true
+
+[node name="EscapeDoorBottomGuards" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="EscapeDoorBottomGuards"]
+position = Vector2(243, 744)
+shape = SubResource("RectangleShape2D_escape_guard_bottom")
+disabled = true
+
+[node name="Right" type="CollisionShape2D" parent="EscapeDoorBottomGuards"]
+position = Vector2(1037, 744)
+shape = SubResource("RectangleShape2D_escape_guard_bottom")
+disabled = true
+
+[node name="DustLayer" type="CanvasLayer" parent="." unique_id=428161212]
+layer = 2
+
+[node name="Dust" type="Node2D" parent="DustLayer" unique_id=682431570]
+script = ExtResource("4_dust")
+
+[node name="Atmosphere" type="CanvasLayer" parent="." unique_id=924625750]
+layer = 4
+
+[node name="Vignette" type="ColorRect" parent="Atmosphere" unique_id=464455874]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FrostOverlay" type="ColorRect" parent="Atmosphere"]
+visible = false
+material = SubResource("ShaderMaterial_frost_edge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GhostVisionOverlay" type="ColorRect" parent="Atmosphere"]
+visible = false
+color = Color(0.16, 0.72, 0.42, 0.17)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RewindLayer" type="CanvasLayer" parent="."]
+layer = 27
+
+[node name="RewindCountdown" type="Control" parent="RewindLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("33_rewind_countdown_ui")
+
+[node name="RewindWhiteLayer" type="CanvasLayer" parent="."]
+layer = 31
+
+[node name="RewindWhiteout" type="ColorRect" parent="RewindWhiteLayer"]
+visible = false
+color = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClockFrameLayer" type="CanvasLayer" parent="."]
+layer = 18
+
+[node name="ClockFrameUI" type="Control" parent="ClockFrameLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("34_clock_frame_ui")
+
+[node name="MasterKeyFrameLayer" type="CanvasLayer" parent="."]
+layer = 19
+
+[node name="MasterKeyFrameUI" type="Control" parent="MasterKeyFrameLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("47_master_key_frame_ui")
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1401876127]
+layer = 24
+
+[node name="HUD" type="Control" parent="HudLayer" unique_id=1787171016]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_hud")
+
+[node name="BackpackLayer" type="CanvasLayer" parent="." unique_id=1639942150]
+layer = 25
+
+[node name="BackpackUI" type="Control" parent="BackpackLayer" unique_id=2016015186]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_backpack")
+
+[node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=2030832874]
+layer = 26
+
+[node name="SettingsUI" type="Control" parent="SettingsLayer" unique_id=1586072414]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("22_settings_ui")
+
+[node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1778879222]
+layer = 20
+
+[node name="InteractionUI" type="Control" parent="InteractionLayer" unique_id=1367248260]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_interaction_ui")
+
+[node name="ChestLayer" type="CanvasLayer" parent="." unique_id=138188236]
+layer = 22
+
+[node name="ChestUI" type="Control" parent="ChestLayer" unique_id=1805903128]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_chest_ui")
+
+[node name="FlameMuralLayer" type="CanvasLayer" parent="." unique_id=1465431656]
+layer = 21
+
+[node name="FlameMuralUI" type="Control" parent="FlameMuralLayer" unique_id=390085246]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("20_flame_mural_ui")
+
+[node name="MerchantLayer" type="CanvasLayer" parent="." unique_id=126729861]
+layer = 22
+
+[node name="MerchantUI" type="Control" parent="MerchantLayer" unique_id=818292751]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("19_merchant_ui")
+
+[node name="DoorLockLayer" type="CanvasLayer" parent="." unique_id=1203946428]
+layer = 23
+
+[node name="DoorLockUI" type="Control" parent="DoorLockLayer" unique_id=1772704560]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_door_lock_ui")
+
+[node name="RelationLayer" type="CanvasLayer" parent="." unique_id=296673801]
+layer = 23
+
+[node name="RelationUI" type="Control" parent="RelationLayer" unique_id=425904282]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("26_relation_ui")
+
+[node name="CrystalBallLayer" type="CanvasLayer" parent="." unique_id=18208954]
+layer = 23
+
+[node name="CrystalBallUI" type="Control" parent="CrystalBallLayer" unique_id=1068183988]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("29_crystal_ball_ui")
+
+[node name="ChestUnlockSound" type="AudioStreamPlayer" parent="." unique_id=1253844111]
+stream = ExtResource("14_chime")
+volume_db = -2.0
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1419362532]
+stream = ExtResource("21_bgm")
+volume_db = -6.0206
+
+[node name="RoomFiveAmbient" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("48_room_five_ambience")
+volume_db = -12.0412
+
+[node name="SettingsImpactSound" type="AudioStreamPlayer" parent="." unique_id=860522942]
+stream = ExtResource("27_settings_clunk")
+volume_db = -3.0
+
+[node name="PedalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("27_settings_clunk")
+volume_db = -1.0
+
+[node name="RoomFourLockLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="RoomFourLockUI" type="Control" parent="RoomFourLockLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("35_room_four_lock_ui")
+
+[node name="BookLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="BookUI" type="Control" parent="BookLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("37_room_five_book_ui")
+
+[node name="RoomThreeFrameLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="RoomThreeFrameUI" type="Control" parent="RoomThreeFrameLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("40_room_three_frame_ui")
+
+[node name="RoomFourFrameLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="RoomFourFrameUI" type="Control" parent="RoomFourFrameLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("41_room_four_frame_ui")
+
+[node name="BookshelfLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="BookshelfUI" type="Control" parent="BookshelfLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("44_bookshelf_ui")
+
+[node name="TimeMuralLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="TimeMuralUI" type="Control" parent="TimeMuralLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("46_time_mural_ui")
+
+[node name="DragLayer" type="CanvasLayer" parent="." unique_id=1846611318]
+layer = 28
+
+[node name="CardDragLayer" type="Control" parent="DragLayer" unique_id=1716494101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_drag_layer")
+
+[node name="NotesLayer" type="CanvasLayer" parent="." unique_id=378705734]
+layer = 30
+
+[node name="CardNotesUI" type="Control" parent="NotesLayer" unique_id=643226994]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_notes_ui")
+
+[node name="RoomSixGemLayer" type="CanvasLayer" parent="."]
+layer = 23
+
+[node name="RoomSixGemUI" type="Control" parent="RoomSixGemLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("53_room_six_gem_ui")
+
+[node name="CardTransformLayer" type="CanvasLayer" parent="."]
+layer = 35
+
+[node name="CardTransformEffect" type="Control" parent="CardTransformLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("55_card_transform_effect")
+
+[node name="FinaleLayer" type="CanvasLayer" parent="."]
+layer = 60
+
+[node name="FinaleOverlay" type="Control" parent="FinaleLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("51_finale_overlay")
+
+[node name="StartScreenLayer" type="CanvasLayer" parent="."]
+layer = 70
+
+[node name="StartScreen" type="Control" parent="StartScreenLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("50_start_screen")

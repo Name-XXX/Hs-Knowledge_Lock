@@ -1,0 +1,16 @@
+# Godot 4 import cache and local test artifacts
+.godot/
+*.log
+
+# Local tooling
+.godot-export-tool/
+
+# Personal desktop archive kept out of the Godot project and source archive
+原桌面资料/
+
+# Local exports and working material (docs/ holds the committed Web build)
+build/
+audio_preview/
+screenshots/
+tests/
+临时素材/
