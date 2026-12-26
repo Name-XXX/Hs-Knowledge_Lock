@@ -12,7 +12,7 @@
 
 ## Windows 版
 
-从 [Releases](https://github.com/Name-XXX/Hs-Knowledge_Lock/releases/latest) 下载免安装的 `Duskroom.exe`，双击运行。
+从 [Releases](https://github.com/Name-XXX/Hs-Knowledge_Lock/releases/latest) 下载免安装的 `Hs_Knowledge.exe`，双击运行。
 
 ## 操作
 
@@ -33,7 +33,7 @@
 
 ```powershell
 # Windows 导出
-godot --headless --export-release "Windows Desktop" "build/Duskroom.exe"
+godot --headless --export-release "Windows Desktop" "build/Hs_Knowledge.exe"
 
 # Web 导出（输出目录直接作为 GitHub Pages 站点）
 godot --headless --export-release "Web" "docs/index.html"
